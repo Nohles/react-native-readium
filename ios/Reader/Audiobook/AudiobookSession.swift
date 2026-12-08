@@ -7,7 +7,11 @@ final class AudiobookSession {
   static let shared = AudiobookSession()
 
   var onStateChange: ((AudiobookSessionState) -> Void)? {
-    didSet { onStateChange?(lastState) }
+    didSet {
+      // A new listener has seen no publication yet.
+      sentMetadataGeneration = nil
+      publish(lastState)
+    }
   }
 
   /// Bookmark mutations from either the native UI or a headless host. Android
@@ -18,7 +22,15 @@ final class AudiobookSession {
   private var readerService = ReaderService()
   private(set) var controller: AudiobookViewController?
   private(set) var fileURL: String?
-  private var metadata: PublicationMetadata?
+  private var metadata: PublicationMetadata? {
+    didSet { metadataGeneration += 1 }
+  }
+  /// Bumped whenever `metadata` is replaced.
+  private var metadataGeneration = 0
+  /// The `metadataGeneration` last sent to `onStateChange`, so playback ticks
+  /// (twice a second) leave the unchanged metadata out. `ReadiumAudio` on the
+  /// JS side keeps the last publication it received.
+  private var sentMetadataGeneration: Int?
   private var isNowPlayingInfoEnabled = true
   private var isNowPlayingMetadataEnabled = true
   private var hostNowPlayingMetadata: NowPlayingMetadata?
@@ -45,7 +57,7 @@ final class AudiobookSession {
 
   func open(file: ReadiumFile) {
     if fileURL == file.url, controller != nil {
-      onStateChange?(lastState)
+      publish(lastState)
       return
     }
 
@@ -189,7 +201,32 @@ final class AudiobookSession {
       isBuffering: isOpening ? false : playback.isBuffering,
       error: nil
     )
-    onStateChange?(lastState)
+    publish(lastState)
+  }
+
+  private func publish(_ state: AudiobookSessionState) {
+    guard let onStateChange else { return }
+    let publicationIsKnown = sentMetadataGeneration == metadataGeneration
+    sentMetadataGeneration = metadataGeneration
+    guard publicationIsKnown, state.publication != nil, state.status != .idle else {
+      onStateChange(state)
+      return
+    }
+    onStateChange(
+      AudiobookSessionState(
+        status: state.status,
+        publication: nil,
+        position: state.position,
+        duration: state.duration,
+        rate: state.rate,
+        volume: state.volume,
+        currentHref: state.currentHref,
+        currentTitle: state.currentTitle,
+        sleepTimerRemaining: state.sleepTimerRemaining,
+        isBuffering: state.isBuffering,
+        error: state.error
+      )
+    )
   }
 
   private func emit(status: AudiobookSessionStatus, error: String? = nil) {
@@ -206,6 +243,6 @@ final class AudiobookSession {
       isBuffering: false,
       error: error
     )
-    onStateChange?(lastState)
+    publish(lastState)
   }
 }

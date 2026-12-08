@@ -410,10 +410,16 @@ private fun audiobookStatusToNitro(status: AudiobookStatus): AudiobookSessionSta
     AudiobookStatus.ERROR -> AudiobookSessionStatus.ERROR
   }
 
-internal fun NativeAudioSessionState.toNitroSessionState(): AudiobookSessionState =
+/**
+ * @param includePublication false leaves the publication out, for a listener
+ *   that already has it.
+ */
+internal fun NativeAudioSessionState.toNitroSessionState(
+  includePublication: Boolean = true
+): AudiobookSessionState =
   AudiobookSessionState(
     status = audiobookStatusToNitro(status),
-    publication = publication?.let { readiumMetadataToNitro(it.metadata) },
+    publication = if (includePublication) publication?.let { readiumMetadataToNitro(it.metadata) } else null,
     position = position,
     duration = duration,
     rate = rate,

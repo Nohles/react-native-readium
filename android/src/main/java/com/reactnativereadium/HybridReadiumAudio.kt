@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import org.readium.r2.shared.publication.Publication
 
 /**
  * Android implementation of the `ReadiumAudio` Nitro spec. A thin delegate to
@@ -38,17 +39,24 @@ class HybridReadiumAudio : HybridReadiumAudioSpec() {
         // Collecting the StateFlow replays the current state immediately,
         // matching iOS `AudiobookSession.onStateChange` didSet semantics.
         observeJob = scope.launch {
+          // The publication this collector last sent. Playback ticks arrive
+          // twice a second and its metadata is the largest part of them, so it
+          // is converted and sent only when it changes; `ReadiumAudio` on the
+          // JS side keeps the last one it received.
+          var sentPublication: Publication? = null
           AudiobookSession.state.collect { sessionState ->
             // The conversion and the JS callback are both outside this file's
             // control, and an exception in either silently kills the collector —
             // after which the host never sees another state and reports a plain
             // timeout. Isolated here so the reason is visible.
+            val includePublication = sessionState.publication !== sentPublication
             val nitro = try {
-              sessionState.toNitroSessionState()
+              sessionState.toNitroSessionState(includePublication)
             } catch (error: Throwable) {
               android.util.Log.e(TAG, "state conversion threw: $error")
               return@collect
             }
+            sentPublication = sessionState.publication
             android.util.Log.i(TAG, "emitting ${nitro.status}")
             try {
               value(nitro)
