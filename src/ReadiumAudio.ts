@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { createNativeAudio } from './utils/createNativeAudio';
+import { withPublication } from './utils/withPublication';
 
 import type {
   AudiobookBookmark,
@@ -42,8 +43,8 @@ function getNativeAudio(): NativeReadiumAudio {
 }
 
 function emitState(state: AudiobookSessionState): void {
-  currentState = state;
-  listeners.forEach((listener) => listener(state));
+  currentState = withPublication(state, currentState);
+  listeners.forEach((listener) => listener(currentState));
 }
 
 /**
