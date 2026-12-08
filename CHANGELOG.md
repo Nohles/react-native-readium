@@ -1,3 +1,14 @@
+# 5.0.0-rc.49
+
+### Performance
+
+- Audiobook session state sends the publication's metadata only when it
+  changes, instead of with every playback report (twice a second). On Android
+  the metadata is no longer converted on every report either. `ReadiumAudio`
+  fills it back in, so `getState()`, `subscribe()` and `useAudiobookPlayer`
+  still always carry the publication, now as the same object between reports,
+  until the session goes idle.
+
 # 5.0.0-rc.48
 
 ### Fixes
