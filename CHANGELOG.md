@@ -1,3 +1,15 @@
+# 5.0.0-rc.50
+
+### Fixes
+
+- iOS: closing a reader no longer opens the same book again behind the next
+  screen, which could end in an error alert there. An unchanged `file` sent
+  while the book is open is ignored, and an open that finishes after the reader
+  closed is dropped.
+- iOS: error alerts and the VoiceOver page buttons have English text instead of
+  raw keys such as `error_title`. A host app can still translate the keys in its
+  `Localizable.strings`.
+
 # 5.0.0-rc.49
 
 ### Performance

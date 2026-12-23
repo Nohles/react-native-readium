@@ -75,6 +75,7 @@ final class AudiobookSession {
       selectionActions: nil,
       customFonts: nil,
       sender: sender,
+      shouldPresentError: { [weak self] in self?.fileURL == file.url },
       completion: { [weak self] host in
         guard let self else { return }
         guard let audiobook = host as? AudiobookViewController else {
