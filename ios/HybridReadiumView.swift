@@ -27,8 +27,11 @@ class HybridReadiumView: HybridReadiumViewSpec {
       // has torn down and rebuilt on URL change since CHANGELOG rc.6; this is
       // the same behaviour for iOS.
       let previousUrl = oldValue?.url
-      if hasLoadedBook, previousUrl != nil, previousUrl != file.url {
-        teardownReaderForNewFile()
+      if hasLoadedBook {
+        // React can send an unchanged file again. Keeping it as pending would
+        // reopen the book once the view is torn down.
+        if previousUrl == file.url { return }
+        teardownReader()
       }
 
       pendingFileUrl = file.url
@@ -37,8 +40,12 @@ class HybridReadiumView: HybridReadiumViewSpec {
     }
   }
 
-  /// Detaches the current reader so the pending file can be opened in its place.
-  private func teardownReaderForNewFile() {
+  /// Detaches the current reader, and drops any open still in progress, so
+  /// another file can be opened in its place.
+  private func teardownReader() {
+    loadGeneration += 1
+    pendingFileUrl = nil
+    pendingInitialLocation = nil
     cancelSearch()
     detachEmbeddedReaderView()
     readerHost = nil
@@ -134,6 +141,8 @@ class HybridReadiumView: HybridReadiumViewSpec {
   private var pendingFileUrl: String?
   private var pendingInitialLocation: Locator?
   private var hasLoadedBook = false
+  /// Bumped on teardown, so an open that finishes afterwards is ignored.
+  private var loadGeneration = 0
   private var isReaderEmbedded = false
   private var hasNotifiedPublicationReady = false
   private var selectionActionsReceived = false
@@ -179,7 +188,8 @@ class HybridReadiumView: HybridReadiumViewSpec {
   }
 
   private func retryLoadBookIfNeeded() {
-    guard !hasLoadedBook, pendingFileUrl != nil, selectionActionsReceived else { return }
+    // Also called when the view leaves its window, which is no time to open.
+    guard hostView.window != nil else { return }
     tryLoadBook()
   }
 
@@ -213,6 +223,7 @@ class HybridReadiumView: HybridReadiumViewSpec {
       ? selectionActions?.map { SelectionActionData(id: $0.id, label: $0.label) }
       : nil
 
+    let generation = loadGeneration
     readerService.buildViewController(
       url: url,
       bookId: url,
@@ -220,8 +231,9 @@ class HybridReadiumView: HybridReadiumViewSpec {
       selectionActions: actionData,
       customFonts: customFonts,
       sender: parentViewController,
+      shouldPresentError: { [weak self] in self?.loadGeneration == generation },
       completion: { [weak self] vc in
-        guard let self = self else { return }
+        guard let self = self, self.loadGeneration == generation else { return }
 
         if let epubVC = vc as? EPUBViewController {
           epubVC.selectionActionDelegate = self
@@ -232,7 +244,7 @@ class HybridReadiumView: HybridReadiumViewSpec {
       },
       onFailure: { [weak self] error in
         let reset = {
-          guard let self = self else { return }
+          guard let self = self, self.loadGeneration == generation else { return }
           print("[ReadiumNative] Failed to open publication: \(error.localizedDescription)")
           self.hasLoadedBook = false
           self.pendingFileUrl = url
@@ -680,7 +692,7 @@ class HybridReadiumView: HybridReadiumViewSpec {
 
   // Cleanup
   func cleanup() {
-    teardownReaderForNewFile()
+    teardownReader()
   }
 }
 

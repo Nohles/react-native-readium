@@ -29,6 +29,8 @@ final class ReaderService: Loggable {
     }
   }
   
+  /// - Parameter shouldPresentError: Asked when opening fails. Return `false`
+  ///   once the reader is closed, so it doesn't alert over the next screen.
   func buildViewController(
     url: String,
     bookId: String,
@@ -36,6 +38,7 @@ final class ReaderService: Loggable {
     selectionActions: [SelectionActionData]?,
     customFonts: [CustomFont]?,
     sender: UIViewController?,
+    shouldPresentError: @escaping () -> Bool = { true },
     completion: @escaping (ReadiumReaderHosting) -> Void,
     onFailure: ((Error) -> Void)? = nil
   ) {
@@ -62,7 +65,7 @@ final class ReaderService: Loggable {
         receiveCompletion: { [weak self] completion in
           if case .failure(let error) = completion {
             self?.log(.error, "Failed to open publication: \(error)")
-            if let sender = sender {
+            if let sender = sender, shouldPresentError() {
               self?.app?.presentError(error, from: sender)
             }
             onFailure?(error)
@@ -80,7 +83,7 @@ final class ReaderService: Loggable {
             ) else {
               let error = ReaderError.formatNotSupported
               self.log(.error, "Failed to open publication: no reader format module supports this publication")
-              if let sender = sender {
+              if let sender = sender, shouldPresentError() {
                 self.app?.presentError(error, from: sender)
               }
               onFailure?(error)

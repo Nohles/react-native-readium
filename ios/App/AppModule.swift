@@ -35,7 +35,7 @@ extension AppModule: ModuleDelegate {
     let show = {
       let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
       let dismissButton = UIAlertAction(
-        title: NSLocalizedString("ok_button", comment: "Alert button"),
+        title: NSLocalizedString("ok_button", value: "OK", comment: "Alert button"),
         style: .cancel
       )
       alert.addAction(dismissButton)
@@ -52,7 +52,7 @@ extension AppModule: ModuleDelegate {
     guard let error = error else { return }
     if case ReaderError.cancelled = error { return }
     presentAlert(
-      NSLocalizedString("error_title", comment: "Alert title for errors"),
+      NSLocalizedString("error_title", value: "Something went wrong", comment: "Alert title for errors"),
       message: error.localizedDescription,
       from: viewController
     )
