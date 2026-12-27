@@ -42,6 +42,7 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
       onSelectionAction,
       onAudiobookPlaybackStateChange,
       onAudiobookBookmarkChange,
+      onComicLayoutChange,
       onComicBoundaryChange,
       onComicBoundaryAction,
       preferences,
@@ -72,12 +73,14 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
           layout: { width: layoutWidth, height: layoutHeight },
         },
       }: LayoutChangeEvent) => {
+        // A transient zero during folding must not destroy the navigator.
+        if (preferences.comicAdaptive && (!layoutWidth || !layoutHeight)) return;
         setDimensions({
           width: layoutWidth,
           height: layoutHeight,
         });
       },
-      []
+      [preferences.comicAdaptive]
     );
 
     const handlePublicationReady = useCallback(
@@ -222,6 +225,7 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
             onAudiobookBookmarkChange={callback(
               onAudiobookBookmarkChange ?? noop
             )}
+            onComicLayoutChange={callback(onComicLayoutChange ?? noop)}
             onComicBoundaryChange={callback(onComicBoundaryChange ?? noop)}
             onComicBoundaryAction={callback(onComicBoundaryAction ?? noop)}
             hybridRef={callback((ref: ReadiumViewMethods) => {

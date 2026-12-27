@@ -134,6 +134,11 @@ void JHybridReadiumViewStateUpdater::updateViewProps(jni::alias_ref<jni::JClass>
     hybridView->setOnAudiobookBookmarkChange(newProps->onAudiobookBookmarkChange.get());
   }
   if (oldProps == nullptr
+        ? newProps->onComicLayoutChange.isProvided()
+        : !newProps->onComicLayoutChange.hasSameValue(oldProps->onComicLayoutChange)) {
+    hybridView->setOnComicLayoutChange(newProps->onComicLayoutChange.get());
+  }
+  if (oldProps == nullptr
         ? newProps->onComicBoundaryChange.isProvided()
         : !newProps->onComicBoundaryChange.hasSameValue(oldProps->onComicBoundaryChange)) {
     hybridView->setOnComicBoundaryChange(newProps->onComicBoundaryChange.get());

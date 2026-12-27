@@ -46,6 +46,8 @@ namespace margelo::nitro::readium {
       prototype.registerHybridSetter("onAudiobookPlaybackStateChange", &HybridReadiumViewSpec::setOnAudiobookPlaybackStateChange);
       prototype.registerHybridGetter("onAudiobookBookmarkChange", &HybridReadiumViewSpec::getOnAudiobookBookmarkChange);
       prototype.registerHybridSetter("onAudiobookBookmarkChange", &HybridReadiumViewSpec::setOnAudiobookBookmarkChange);
+      prototype.registerHybridGetter("onComicLayoutChange", &HybridReadiumViewSpec::getOnComicLayoutChange);
+      prototype.registerHybridSetter("onComicLayoutChange", &HybridReadiumViewSpec::setOnComicLayoutChange);
       prototype.registerHybridGetter("onComicBoundaryChange", &HybridReadiumViewSpec::getOnComicBoundaryChange);
       prototype.registerHybridSetter("onComicBoundaryChange", &HybridReadiumViewSpec::setOnComicBoundaryChange);
       prototype.registerHybridGetter("onComicBoundaryAction", &HybridReadiumViewSpec::getOnComicBoundaryAction);

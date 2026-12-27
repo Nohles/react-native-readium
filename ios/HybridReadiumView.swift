@@ -114,6 +114,7 @@ class HybridReadiumView: HybridReadiumViewSpec {
   var onSelectionAction: ((SelectionActionEvent) -> Void)? = nil
   var onAudiobookPlaybackStateChange: ((AudiobookPlaybackState) -> Void)? = nil
   var onAudiobookBookmarkChange: ((AudiobookBookmarkChangeEvent) -> Void)? = nil
+  var onComicLayoutChange: ((ComicLayoutEvent) -> Void)? = nil
   var onComicBoundaryChange: ((ComicBoundaryChangeEvent) -> Void)? = nil
   var onComicBoundaryAction: ((ComicBoundaryActionEvent) -> Void)? = nil
 
@@ -391,6 +392,12 @@ class HybridReadiumView: HybridReadiumViewSpec {
       }
     }
 
+    if let comic = vc as? ComicImageViewController {
+      comic.onLayoutChange = { [weak self, weak comic] event in
+        guard let self, let comic, self.readerHost === comic else { return }
+        self.onComicLayoutChange?(event)
+      }
+    }
     if preferences != nil { updatePreferences() }
     if decorations != nil { updateDecorations() }
     bindReaderTapHandler()

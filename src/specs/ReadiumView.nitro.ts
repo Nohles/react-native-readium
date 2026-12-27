@@ -87,6 +87,8 @@ export interface Preferences {
   comicSpreadCoverAlone?: boolean;
   /** Double page: flip the first-page choice when pairs come out wrong (default false). */
   comicSpreadShift?: boolean;
+  /** Preserve the focused page through single/spread transitions. */
+  comicAdaptive?: boolean;
   /** @deprecated Ignored by the native comic readers; kept for binary compatibility. */
   comicImagePreloadAmount?: number;
 }
@@ -308,6 +310,18 @@ export interface ComicBoundaryPages {
   next?: ComicBoundaryPage;
 }
 
+/** Display state only. Indices are zero-based, in reading order. */
+export interface ComicLayoutEvent {
+  focusIndex: number;
+  pageCount: number;
+  /** Sent on open and regrouping only. Empty for a single-page layout. */
+  spreadStarts?: number[];
+  /** Lower edge of an active horizontal fold, in view points (iOS). */
+  tabletopTop?: number;
+  /** True for a deliberate focus gesture, independent of navigation. */
+  focusGesture: boolean;
+}
+
 export interface ComicBoundaryChangeEvent {
   /** "previous", "next", or absent when no boundary page is active. */
   kind?: string;
@@ -350,6 +364,7 @@ export interface ReadiumViewProps extends HybridViewProps {
   onSelectionAction?: (event: SelectionActionEvent) => void;
   onAudiobookPlaybackStateChange?: (state: AudiobookPlaybackState) => void;
   onAudiobookBookmarkChange?: (event: AudiobookBookmarkChangeEvent) => void;
+  onComicLayoutChange?: (event: ComicLayoutEvent) => void;
   onComicBoundaryChange?: (event: ComicBoundaryChangeEvent) => void;
   onComicBoundaryAction?: (event: ComicBoundaryActionEvent) => void;
 }

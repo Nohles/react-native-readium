@@ -39,6 +39,8 @@ export interface Preferences
   comicSpreadCoverAlone?: boolean;
   /** Double page: flip the first-page choice when pairs come out wrong (default false). */
   comicSpreadShift?: boolean;
+  /** Opt into iOS comic pane layout and preserve focus through single/spread transitions. */
+  comicAdaptive?: boolean;
   /** @deprecated Ignored by the native comic readers. */
   comicImagePreloadAmount?: number;
 }

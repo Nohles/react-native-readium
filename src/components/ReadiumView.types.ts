@@ -14,6 +14,7 @@ import type {
   PublicationSearchPage,
   CustomFont,
   ComicBoundaryPages,
+  ComicLayoutEvent,
   ComicBoundaryChangeEvent,
   ComicBoundaryActionEvent,
 } from '../interfaces';
@@ -57,6 +58,8 @@ export type ReadiumProps = {
   onSelectionAction?: (event: SelectionActionEvent) => void;
   onAudiobookPlaybackStateChange?: (state: AudiobookPlaybackState) => void;
   onAudiobookBookmarkChange?: (event: AudiobookBookmarkChangeEvent) => void;
+  /** iOS paginated comics only. Layout events are independent of reading progress. */
+  onComicLayoutChange?: (event: ComicLayoutEvent) => void;
   onComicBoundaryChange?: (event: ComicBoundaryChangeEvent) => void;
   onComicBoundaryAction?: (event: ComicBoundaryActionEvent) => void;
 };

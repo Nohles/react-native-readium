@@ -157,6 +157,7 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
   override var onSelectionAction: ((event: SelectionActionEvent) -> Unit)? = null
   override var onAudiobookPlaybackStateChange: ((state: AudiobookPlaybackState) -> Unit)? = null
   override var onAudiobookBookmarkChange: ((event: AudiobookBookmarkChangeEvent) -> Unit)? = null
+  override var onComicLayoutChange: ((event: ComicLayoutEvent) -> Unit)? = null
   override var onComicBoundaryChange: ((event: ComicBoundaryChangeEvent) -> Unit)? = null
   override var onComicBoundaryAction: ((event: ComicBoundaryActionEvent) -> Unit)? = null
 

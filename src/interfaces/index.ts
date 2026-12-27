@@ -20,6 +20,7 @@ export type {
   ComicBoundaryAction,
   ComicBoundaryPage,
   ComicBoundaryPages,
+  ComicLayoutEvent,
   ComicBoundaryChangeEvent,
   ComicBoundaryActionEvent,
 } from '../specs/ReadiumView.nitro';

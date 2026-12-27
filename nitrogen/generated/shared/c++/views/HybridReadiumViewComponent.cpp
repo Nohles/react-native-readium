@@ -36,6 +36,7 @@ namespace margelo::nitro::readium::views {
     onSelectionAction(nitro::ReactProp<std::optional<std::function<void(const SelectionActionEvent& /* event */)>>>::fromRawValue("ReadiumView", "onSelectionAction", rawProps, sourceProps.onSelectionAction)),
     onAudiobookPlaybackStateChange(nitro::ReactProp<std::optional<std::function<void(const AudiobookPlaybackState& /* state */)>>>::fromRawValue("ReadiumView", "onAudiobookPlaybackStateChange", rawProps, sourceProps.onAudiobookPlaybackStateChange)),
     onAudiobookBookmarkChange(nitro::ReactProp<std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>>>::fromRawValue("ReadiumView", "onAudiobookBookmarkChange", rawProps, sourceProps.onAudiobookBookmarkChange)),
+    onComicLayoutChange(nitro::ReactProp<std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>>::fromRawValue("ReadiumView", "onComicLayoutChange", rawProps, sourceProps.onComicLayoutChange)),
     onComicBoundaryChange(nitro::ReactProp<std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>>>::fromRawValue("ReadiumView", "onComicBoundaryChange", rawProps, sourceProps.onComicBoundaryChange)),
     onComicBoundaryAction(nitro::ReactProp<std::optional<std::function<void(const ComicBoundaryActionEvent& /* event */)>>>::fromRawValue("ReadiumView", "onComicBoundaryAction", rawProps, sourceProps.onComicBoundaryAction)),
     hybridRef(nitro::ReactProp<std::optional<std::function<void(const std::shared_ptr<HybridReadiumViewSpec>& /* ref */)>>>::fromRawValue("ReadiumView", "hybridRef", rawProps, sourceProps.hybridRef)) { }
@@ -58,6 +59,7 @@ namespace margelo::nitro::readium::views {
       case hashString("onSelectionAction"): return true;
       case hashString("onAudiobookPlaybackStateChange"): return true;
       case hashString("onAudiobookBookmarkChange"): return true;
+      case hashString("onComicLayoutChange"): return true;
       case hashString("onComicBoundaryChange"): return true;
       case hashString("onComicBoundaryAction"): return true;
       case hashString("hybridRef"): return true;

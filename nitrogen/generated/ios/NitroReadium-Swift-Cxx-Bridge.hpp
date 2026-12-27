@@ -34,6 +34,8 @@ namespace margelo::nitro::readium { struct ComicBoundaryChangeEvent; }
 namespace margelo::nitro::readium { struct ComicBoundaryPage; }
 // Forward declaration of `ComicBoundaryPages` to properly resolve imports.
 namespace margelo::nitro::readium { struct ComicBoundaryPages; }
+// Forward declaration of `ComicLayoutEvent` to properly resolve imports.
+namespace margelo::nitro::readium { struct ComicLayoutEvent; }
 // Forward declaration of `Contributor` to properly resolve imports.
 namespace margelo::nitro::readium { struct Contributor; }
 // Forward declaration of `CustomFont` to properly resolve imports.
@@ -107,6 +109,7 @@ namespace NitroReadium { class HybridReadiumViewSpec_cxx; }
 #include "ComicBoundaryChangeEvent.hpp"
 #include "ComicBoundaryPage.hpp"
 #include "ComicBoundaryPages.hpp"
+#include "ComicLayoutEvent.hpp"
 #include "Contributor.hpp"
 #include "CustomFont.hpp"
 #include "Decoration.hpp"
@@ -1063,6 +1066,69 @@ namespace margelo::nitro::readium::bridge::swift {
     return optional.has_value();
   }
   inline std::function<void(const AudiobookPlaybackState& /* state */)> get_std__optional_std__function_void_const_AudiobookPlaybackState_____state______(const std::optional<std::function<void(const AudiobookPlaybackState& /* state */)>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::vector<double>
+  /**
+   * Specialized version of `std::vector<double>`.
+   */
+  using std__vector_double_ = std::vector<double>;
+  inline std::vector<double> create_std__vector_double_(size_t size) noexcept {
+    std::vector<double> vector;
+    vector.reserve(size);
+    return vector;
+  }
+  
+  // pragma MARK: std::optional<std::vector<double>>
+  /**
+   * Specialized version of `std::optional<std::vector<double>>`.
+   */
+  using std__optional_std__vector_double__ = std::optional<std::vector<double>>;
+  inline std::optional<std::vector<double>> create_std__optional_std__vector_double__(const std::vector<double>& value) noexcept {
+    return std::optional<std::vector<double>>(value);
+  }
+  inline bool has_value_std__optional_std__vector_double__(const std::optional<std::vector<double>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::vector<double> get_std__optional_std__vector_double__(const std::optional<std::vector<double>>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::function<void(const ComicLayoutEvent& /* event */)>
+  /**
+   * Specialized version of `std::function<void(const ComicLayoutEvent&)>`.
+   */
+  using Func_void_ComicLayoutEvent = std::function<void(const ComicLayoutEvent& /* event */)>;
+  /**
+   * Wrapper class for a `std::function<void(const ComicLayoutEvent& / * event * /)>`, this can be used from Swift.
+   */
+  class Func_void_ComicLayoutEvent_Wrapper final {
+  public:
+    explicit Func_void_ComicLayoutEvent_Wrapper(std::function<void(const ComicLayoutEvent& /* event */)>&& func): _function(std::make_unique<std::function<void(const ComicLayoutEvent& /* event */)>>(std::move(func))) {}
+    inline void call(ComicLayoutEvent event) const noexcept {
+      _function->operator()(event);
+    }
+  private:
+    std::unique_ptr<std::function<void(const ComicLayoutEvent& /* event */)>> _function;
+  } SWIFT_NONCOPYABLE;
+  Func_void_ComicLayoutEvent create_Func_void_ComicLayoutEvent(void* NON_NULL swiftClosureWrapper) noexcept;
+  inline Func_void_ComicLayoutEvent_Wrapper wrap_Func_void_ComicLayoutEvent(Func_void_ComicLayoutEvent value) noexcept {
+    return Func_void_ComicLayoutEvent_Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>
+  /**
+   * Specialized version of `std::optional<std::function<void(const ComicLayoutEvent& / * event * /)>>`.
+   */
+  using std__optional_std__function_void_const_ComicLayoutEvent_____event______ = std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>;
+  inline std::optional<std::function<void(const ComicLayoutEvent& /* event */)>> create_std__optional_std__function_void_const_ComicLayoutEvent_____event______(const std::function<void(const ComicLayoutEvent& /* event */)>& value) noexcept {
+    return std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>(value);
+  }
+  inline bool has_value_std__optional_std__function_void_const_ComicLayoutEvent_____event______(const std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::function<void(const ComicLayoutEvent& /* event */)> get_std__optional_std__function_void_const_ComicLayoutEvent_____event______(const std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>& optional) noexcept {
     return optional.value();
   }
   
