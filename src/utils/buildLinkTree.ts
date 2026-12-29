@@ -1,6 +1,16 @@
 import type { Link as SpecLink } from '../specs/ReadiumView.nitro';
 import type { Link } from '../interfaces/Link';
 
+function toLink({
+  depth: _depth,
+  hasChildren: _hasChildren,
+  parentHref: _parentHref,
+  position: _position,
+  ...link
+}: SpecLink): Link {
+  return link;
+}
+
 /**
  * Reconstructs a nested Link tree from the flat array produced by the
  * native bridge. Each flat link carries `depth`, `hasChildren`,
@@ -9,6 +19,16 @@ import type { Link } from '../interfaces/Link';
  * relationships and `position` to order siblings.
  */
 export function buildLinkTree(flatLinks: SpecLink[]): Link[] {
+  // Native flatteners number siblings from zero. Ordered roots already
+  // form the final list, so only strip the bridge fields.
+  if (
+    flatLinks.every(
+      (link, index) => link.parentHref == null && link.position === index
+    )
+  ) {
+    return flatLinks.map(toLink);
+  }
+
   // Index links by href for parent lookup
   const linksByHref = new Map<string, Link>();
   const positionOf = new Map<Link, number>();
@@ -17,14 +37,7 @@ export function buildLinkTree(flatLinks: SpecLink[]): Link[] {
   // First pass: create Link nodes (stripping bridge-internal fields)
   const nodes: { link: Link; parentHref?: string; position: number }[] = [];
   for (const flat of flatLinks) {
-    const {
-      depth: _d,
-      hasChildren: _h,
-      parentHref: _p,
-      position: _pos,
-      ...rest
-    } = flat;
-    const link: Link = { ...rest };
+    const link = toLink(flat);
     linksByHref.set(link.href, link);
     positionOf.set(link, flat.position ?? 0);
     nodes.push({
