@@ -1,3 +1,11 @@
+# 5.0.0-rc.51
+
+### Fixes
+
+- iOS: a book or comic stays visible while its screen animates away. The reader
+  was torn down before iOS drew the closing screen, so the page often went
+  blank first.
+
 # 5.0.0-rc.50
 
 ### Fixes

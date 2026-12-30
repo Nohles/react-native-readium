@@ -6,7 +6,12 @@ import React, {
   useRef,
   useImperativeHandle,
 } from 'react';
-import { View, StyleSheet, type LayoutChangeEvent } from 'react-native';
+import {
+  Platform,
+  View,
+  StyleSheet,
+  type LayoutChangeEvent,
+} from 'react-native';
 import { callback } from 'react-native-nitro-modules';
 
 import type { Dimensions } from '../interfaces';
@@ -30,6 +35,9 @@ const noop = () => {};
  * which Nitro rejects for optional struct props. No pages is the same as none.
  */
 const noComicBoundaryPages = {};
+
+/** Longer than a screen takes to animate away. */
+const CLOSING_SCREEN_MS = 1000;
 
 export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
   (
@@ -189,8 +197,15 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
     useEffect(() => {
       return () => {
         cancelRemoteSearch();
-        hybridRef.current?.cancelSearch();
-        hybridRef.current?.destroy();
+        const view = hybridRef.current;
+        view?.cancelSearch();
+        if (Platform.OS === 'ios') {
+          // A closing screen still shows its page while it animates away.
+          setTimeout(() => view?.destroy(), CLOSING_SCREEN_MS);
+        } else {
+          // Android drops cleanup posted to a view that has left the window.
+          view?.destroy();
+        }
       };
     }, [cancelRemoteSearch]);
 
