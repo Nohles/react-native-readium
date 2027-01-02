@@ -30,10 +30,13 @@
 
 // Forward declaration of `Locator` to properly resolve imports.
 namespace margelo::nitro::readium { struct Locator; }
+// Forward declaration of `Rect` to properly resolve imports.
+namespace margelo::nitro::readium { struct Rect; }
 
 #include "Locator.hpp"
 #include <optional>
 #include <string>
+#include "Rect.hpp"
 
 namespace margelo::nitro::readium {
 
@@ -44,10 +47,11 @@ namespace margelo::nitro::readium {
   public:
     std::optional<Locator> locator     SWIFT_PRIVATE;
     std::optional<std::string> selectedText     SWIFT_PRIVATE;
+    std::optional<Rect> rect     SWIFT_PRIVATE;
 
   public:
     SelectionEvent() = default;
-    explicit SelectionEvent(std::optional<Locator> locator, std::optional<std::string> selectedText): locator(locator), selectedText(selectedText) {}
+    explicit SelectionEvent(std::optional<Locator> locator, std::optional<std::string> selectedText, std::optional<Rect> rect): locator(locator), selectedText(selectedText), rect(rect) {}
 
   public:
     friend bool operator==(const SelectionEvent& lhs, const SelectionEvent& rhs) = default;
@@ -64,13 +68,15 @@ namespace margelo::nitro {
       jsi::Object obj = arg.asObject(runtime);
       return margelo::nitro::readium::SelectionEvent(
         JSIConverter<std::optional<margelo::nitro::readium::Locator>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "locator"))),
-        JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "selectedText")))
+        JSIConverter<std::optional<std::string>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "selectedText"))),
+        JSIConverter<std::optional<margelo::nitro::readium::Rect>>::fromJSI(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "rect")))
       );
     }
     static inline jsi::Value toJSI(jsi::Runtime& runtime, const margelo::nitro::readium::SelectionEvent& arg) {
       jsi::Object obj(runtime);
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "locator"), JSIConverter<std::optional<margelo::nitro::readium::Locator>>::toJSI(runtime, arg.locator));
       obj.setProperty(runtime, PropNameIDCache::get(runtime, "selectedText"), JSIConverter<std::optional<std::string>>::toJSI(runtime, arg.selectedText));
+      obj.setProperty(runtime, PropNameIDCache::get(runtime, "rect"), JSIConverter<std::optional<margelo::nitro::readium::Rect>>::toJSI(runtime, arg.rect));
       return obj;
     }
     static inline bool canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
@@ -83,6 +89,7 @@ namespace margelo::nitro {
       }
       if (!JSIConverter<std::optional<margelo::nitro::readium::Locator>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "locator")))) return false;
       if (!JSIConverter<std::optional<std::string>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "selectedText")))) return false;
+      if (!JSIConverter<std::optional<margelo::nitro::readium::Rect>>::canConvert(runtime, obj.getProperty(runtime, PropNameIDCache::get(runtime, "rect")))) return false;
       return true;
     }
   };

@@ -68,6 +68,12 @@ abstract class HybridReadiumViewSpec: HybridView() {
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var hidesSelectionMenu: Boolean?
+  
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var audiobookBookmarks: Array<AudiobookBookmark>?
   
   @get:DoNotStrip
@@ -232,6 +238,10 @@ abstract class HybridReadiumViewSpec: HybridView() {
   @DoNotStrip
   @Keep
   abstract fun evaluateJavaScript(script: String): Promise<String>
+  
+  @DoNotStrip
+  @Keep
+  abstract fun clearSelection(): Unit
   
   @DoNotStrip
   @Keep

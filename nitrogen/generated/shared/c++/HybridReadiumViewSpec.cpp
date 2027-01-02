@@ -26,6 +26,8 @@ namespace margelo::nitro::readium {
       prototype.registerHybridSetter("decorations", &HybridReadiumViewSpec::setDecorations);
       prototype.registerHybridGetter("selectionActions", &HybridReadiumViewSpec::getSelectionActions);
       prototype.registerHybridSetter("selectionActions", &HybridReadiumViewSpec::setSelectionActions);
+      prototype.registerHybridGetter("hidesSelectionMenu", &HybridReadiumViewSpec::getHidesSelectionMenu);
+      prototype.registerHybridSetter("hidesSelectionMenu", &HybridReadiumViewSpec::setHidesSelectionMenu);
       prototype.registerHybridGetter("audiobookBookmarks", &HybridReadiumViewSpec::getAudiobookBookmarks);
       prototype.registerHybridSetter("audiobookBookmarks", &HybridReadiumViewSpec::setAudiobookBookmarks);
       prototype.registerHybridGetter("comicBoundaryPages", &HybridReadiumViewSpec::getComicBoundaryPages);
@@ -54,6 +56,7 @@ namespace margelo::nitro::readium {
       prototype.registerHybridMethod("goForward", &HybridReadiumViewSpec::goForward);
       prototype.registerHybridMethod("goBackward", &HybridReadiumViewSpec::goBackward);
       prototype.registerHybridMethod("evaluateJavaScript", &HybridReadiumViewSpec::evaluateJavaScript);
+      prototype.registerHybridMethod("clearSelection", &HybridReadiumViewSpec::clearSelection);
       prototype.registerHybridMethod("search", &HybridReadiumViewSpec::search);
       prototype.registerHybridMethod("searchNext", &HybridReadiumViewSpec::searchNext);
       prototype.registerHybridMethod("cancelSearch", &HybridReadiumViewSpec::cancelSearch);

@@ -56,6 +56,7 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
       customFonts,
       decorations,
       selectionActions,
+      hidesSelectionMenu,
       audiobookBookmarks,
       comicBoundaryPages,
       reopenActiveAudiobook,
@@ -180,6 +181,7 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
             Promise.reject(new Error('Publication search is unavailable.'))
           );
         },
+        clearSelection: () => hybridRef.current?.clearSelection(),
         cancelSearch: () => {
           cancelRemoteSearch();
           hybridRef.current?.cancelSearch();
@@ -223,6 +225,7 @@ export const ReadiumView = forwardRef<ReadiumViewRef, ReadiumProps>(
             customFonts={customFonts}
             decorations={decorations}
             selectionActions={selectionActions ?? []}
+            hidesSelectionMenu={hidesSelectionMenu ?? false}
             audiobookBookmarks={audiobookBookmarks}
             comicBoundaryPages={comicBoundaryPages ?? noComicBoundaryPages}
             onLocationChange={callback(onLocationChange ?? noop)}

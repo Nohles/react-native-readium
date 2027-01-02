@@ -113,6 +113,8 @@ namespace margelo::nitro::readium {
       virtual void setDecorations(const std::optional<std::vector<DecorationGroup>>& decorations) = 0;
       virtual std::optional<std::vector<SelectionAction>> getSelectionActions() = 0;
       virtual void setSelectionActions(const std::optional<std::vector<SelectionAction>>& selectionActions) = 0;
+      virtual std::optional<bool> getHidesSelectionMenu() = 0;
+      virtual void setHidesSelectionMenu(std::optional<bool> hidesSelectionMenu) = 0;
       virtual std::optional<std::vector<AudiobookBookmark>> getAudiobookBookmarks() = 0;
       virtual void setAudiobookBookmarks(const std::optional<std::vector<AudiobookBookmark>>& audiobookBookmarks) = 0;
       virtual std::optional<ComicBoundaryPages> getComicBoundaryPages() = 0;
@@ -144,6 +146,7 @@ namespace margelo::nitro::readium {
       virtual void goForward() = 0;
       virtual void goBackward() = 0;
       virtual std::shared_ptr<Promise<std::string>> evaluateJavaScript(const std::string& script) = 0;
+      virtual void clearSelection() = 0;
       virtual std::shared_ptr<Promise<PublicationSearchPage>> search(const std::string& query) = 0;
       virtual std::shared_ptr<Promise<PublicationSearchPage>> searchNext() = 0;
       virtual void cancelSearch() = 0;

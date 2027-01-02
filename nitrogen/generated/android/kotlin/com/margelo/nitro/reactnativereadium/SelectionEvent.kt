@@ -23,7 +23,10 @@ data class SelectionEvent(
   val locator: Locator?,
   @DoNotStrip
   @Keep
-  val selectedText: String?
+  val selectedText: String?,
+  @DoNotStrip
+  @Keep
+  val rect: Rect?
 ) {
   /* primary constructor */
 
@@ -32,12 +35,14 @@ data class SelectionEvent(
     if (other !is SelectionEvent) return false
     return Objects.deepEquals(this.locator, other.locator)
       && Objects.deepEquals(this.selectedText, other.selectedText)
+      && Objects.deepEquals(this.rect, other.rect)
   }
 
   override fun hashCode(): Int {
     return arrayOf<Any?>(
       locator,
-      selectedText
+      selectedText,
+      rect
     ).contentDeepHashCode()
   }
 
@@ -49,8 +54,8 @@ data class SelectionEvent(
     @Keep
     @Suppress("unused")
     @JvmStatic
-    private fun fromCpp(locator: Locator?, selectedText: String?): SelectionEvent {
-      return SelectionEvent(locator, selectedText)
+    private fun fromCpp(locator: Locator?, selectedText: String?, rect: Rect?): SelectionEvent {
+      return SelectionEvent(locator, selectedText, rect)
     }
   }
 }

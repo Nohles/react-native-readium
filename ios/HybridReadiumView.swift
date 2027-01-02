@@ -94,6 +94,10 @@ class HybridReadiumView: HybridReadiumViewSpec {
     }
   }
 
+  var hidesSelectionMenu: Bool? = nil {
+    didSet { (readerHost as? EPUBViewController)?.hidesSelectionMenu = hidesSelectionMenu ?? false }
+  }
+
   var audiobookBookmarks: [AudiobookBookmark]? = nil {
     didSet {
       (readerHost as? AudiobookViewController)?.setBookmarks(audiobookBookmarks ?? [])
@@ -381,11 +385,15 @@ class HybridReadiumView: HybridReadiumViewSpec {
     }
 
     if let epubVC = vc as? EPUBViewController {
-      epubVC.onSelectionChange = { [weak self] locator, highlight in
+      epubVC.hidesSelectionMenu = hidesSelectionMenu ?? false
+      epubVC.onSelectionChange = { [weak self] locator, highlight, frame in
         self?.onSelectionChange?(
           SelectionEvent(
             locator: locator.map { readiumLocatorToNitro($0) },
-            selectedText: highlight
+            selectedText: highlight,
+            rect: frame.map {
+              Rect(x: Double($0.minX), y: Double($0.minY), width: Double($0.width), height: Double($0.height))
+            }
           )
         )
       }
@@ -563,6 +571,12 @@ class HybridReadiumView: HybridReadiumViewSpec {
     Promise.async { @MainActor [weak self] in
       guard let reader = self?.readerHost as? EPUBViewController else { return "" }
       return await reader.evaluateJavaScript(script)
+    }
+  }
+
+  func clearSelection() {
+    DispatchQueue.main.async { [weak self] in
+      (self?.readerHost as? EPUBViewController)?.clearSelection()
     }
   }
 

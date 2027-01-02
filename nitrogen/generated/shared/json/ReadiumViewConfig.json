@@ -10,6 +10,7 @@
     "customFonts": true,
     "decorations": true,
     "selectionActions": true,
+    "hidesSelectionMenu": true,
     "audiobookBookmarks": true,
     "comicBoundaryPages": true,
     "onLocationChange": true,

@@ -139,6 +139,8 @@ export const ReadiumView = React.forwardRef<ReadiumViewRef, ReadiumProps>(
           navigator?.goBackward(true, () => {});
         },
         evaluateJavaScript: () => Promise.resolve(''),
+        // The iOS reader only: the browser keeps its own menu for selected text.
+        clearSelection: () => {},
         search: (query) => runSearch(query),
         searchNext: () => {
           const nextHref = searchNextHref.current;

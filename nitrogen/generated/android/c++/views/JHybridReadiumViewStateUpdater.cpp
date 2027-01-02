@@ -84,6 +84,11 @@ void JHybridReadiumViewStateUpdater::updateViewProps(jni::alias_ref<jni::JClass>
     hybridView->setSelectionActions(newProps->selectionActions.get());
   }
   if (oldProps == nullptr
+        ? newProps->hidesSelectionMenu.isProvided()
+        : !newProps->hidesSelectionMenu.hasSameValue(oldProps->hidesSelectionMenu)) {
+    hybridView->setHidesSelectionMenu(newProps->hidesSelectionMenu.get());
+  }
+  if (oldProps == nullptr
         ? newProps->audiobookBookmarks.isProvided()
         : !newProps->audiobookBookmarks.hasSameValue(oldProps->audiobookBookmarks)) {
     hybridView->setAudiobookBookmarks(newProps->audiobookBookmarks.get());
