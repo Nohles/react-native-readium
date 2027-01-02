@@ -13,9 +13,11 @@
 #include "JLocator.hpp"
 #include "JLocatorLocations.hpp"
 #include "JLocatorText.hpp"
+#include "JRect.hpp"
 #include "Locator.hpp"
 #include "LocatorLocations.hpp"
 #include "LocatorText.hpp"
+#include "Rect.hpp"
 #include <optional>
 #include <string>
 
@@ -42,9 +44,12 @@ namespace margelo::nitro::readium {
       jni::local_ref<JLocator> locator = this->getFieldValue(fieldLocator);
       static const auto fieldSelectedText = clazz->getField<jni::JString>("selectedText");
       jni::local_ref<jni::JString> selectedText = this->getFieldValue(fieldSelectedText);
+      static const auto fieldRect = clazz->getField<JRect>("rect");
+      jni::local_ref<JRect> rect = this->getFieldValue(fieldRect);
       return SelectionEvent(
         locator != nullptr ? std::make_optional(locator->toCpp()) : std::nullopt,
-        selectedText != nullptr ? std::make_optional(selectedText->toStdString()) : std::nullopt
+        selectedText != nullptr ? std::make_optional(selectedText->toStdString()) : std::nullopt,
+        rect != nullptr ? std::make_optional(rect->toCpp()) : std::nullopt
       );
     }
 
@@ -54,13 +59,14 @@ namespace margelo::nitro::readium {
      */
     [[maybe_unused]]
     static jni::local_ref<JSelectionEvent::javaobject> fromCpp(const SelectionEvent& value) {
-      using JSignature = JSelectionEvent(jni::alias_ref<JLocator>, jni::alias_ref<jni::JString>);
+      using JSignature = JSelectionEvent(jni::alias_ref<JLocator>, jni::alias_ref<jni::JString>, jni::alias_ref<JRect>);
       static const auto clazz = javaClassStatic();
       static const auto create = clazz->getStaticMethod<JSignature>("fromCpp");
       return create(
         clazz,
         value.locator.has_value() ? JLocator::fromCpp(value.locator.value()) : nullptr,
-        value.selectedText.has_value() ? jni::make_jstring(value.selectedText.value()) : nullptr
+        value.selectedText.has_value() ? jni::make_jstring(value.selectedText.value()) : nullptr,
+        value.rect.has_value() ? JRect::fromCpp(value.rect.value()) : nullptr
       );
     }
   };

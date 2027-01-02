@@ -26,6 +26,7 @@ namespace margelo::nitro::readium::views {
     customFonts(nitro::ReactProp<std::optional<std::vector<CustomFont>>>::fromRawValue("ReadiumView", "customFonts", rawProps, sourceProps.customFonts)),
     decorations(nitro::ReactProp<std::optional<std::vector<DecorationGroup>>>::fromRawValue("ReadiumView", "decorations", rawProps, sourceProps.decorations)),
     selectionActions(nitro::ReactProp<std::optional<std::vector<SelectionAction>>>::fromRawValue("ReadiumView", "selectionActions", rawProps, sourceProps.selectionActions)),
+    hidesSelectionMenu(nitro::ReactProp<std::optional<bool>>::fromRawValue("ReadiumView", "hidesSelectionMenu", rawProps, sourceProps.hidesSelectionMenu)),
     audiobookBookmarks(nitro::ReactProp<std::optional<std::vector<AudiobookBookmark>>>::fromRawValue("ReadiumView", "audiobookBookmarks", rawProps, sourceProps.audiobookBookmarks)),
     comicBoundaryPages(nitro::ReactProp<std::optional<ComicBoundaryPages>>::fromRawValue("ReadiumView", "comicBoundaryPages", rawProps, sourceProps.comicBoundaryPages)),
     onLocationChange(nitro::ReactProp<std::optional<std::function<void(const Locator& /* locator */)>>>::fromRawValue("ReadiumView", "onLocationChange", rawProps, sourceProps.onLocationChange)),
@@ -48,6 +49,7 @@ namespace margelo::nitro::readium::views {
       case hashString("customFonts"): return true;
       case hashString("decorations"): return true;
       case hashString("selectionActions"): return true;
+      case hashString("hidesSelectionMenu"): return true;
       case hashString("audiobookBookmarks"): return true;
       case hashString("comicBoundaryPages"): return true;
       case hashString("onLocationChange"): return true;

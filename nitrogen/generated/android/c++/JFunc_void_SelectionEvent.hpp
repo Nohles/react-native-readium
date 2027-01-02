@@ -22,6 +22,8 @@
 #include "JLocatorLocations.hpp"
 #include "LocatorText.hpp"
 #include "JLocatorText.hpp"
+#include "Rect.hpp"
+#include "JRect.hpp"
 
 namespace margelo::nitro::readium {
 

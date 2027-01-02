@@ -135,6 +135,9 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
       updateDecorations()
     }
 
+  /** iOS only for now: Android keeps its own selection toolbar. */
+  override var hidesSelectionMenu: Boolean? = null
+
   override var selectionActions: Array<SelectionAction>? = null
     set(value) {
       field = value
@@ -268,6 +271,11 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
     // Read the fragment on the calling thread, as search does.
     val reader = fragment as? EpubReaderFragment ?: return Promise.resolved("")
     return Promise.async(CoroutineScope(Dispatchers.Main)) { reader.evaluateJavaScript(script) }
+  }
+
+  override fun clearSelection() {
+    val navigator = (fragment as? EpubReaderFragment)?.selectableNavigator() ?: return
+    hostView.post { navigator.clearSelection() }
   }
 
   override fun search(query: String): Promise<PublicationSearchPage> {
@@ -609,7 +617,8 @@ class HybridReadiumView(private val context: android.content.Context) : HybridRe
         is ReaderViewModel.Event.SelectionChanged -> {
           onSelectionChange?.invoke(SelectionEvent(
             locator = event.locator?.let { readiumLocatorToNitro(it) },
-            selectedText = event.selectedText
+            selectedText = event.selectedText,
+            rect = null
           ))
         }
         is ReaderViewModel.Event.SelectionAction -> {

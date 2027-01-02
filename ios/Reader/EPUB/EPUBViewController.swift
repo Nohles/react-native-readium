@@ -19,11 +19,15 @@ class EPUBViewController: ReaderViewController, SelectionActionHandlerDelegate {
     /// of `SelectableNavigator.currentSelection`; UIKit has no such observable
     /// API, so the same polling is used here rather than leaving the declared
     /// `onSelectionChange` prop permanently dead on iOS.
-    var onSelectionChange: ((ReadiumShared.Locator?, String?) -> Void)? {
+    var onSelectionChange: ((ReadiumShared.Locator?, String?, CGRect?) -> Void)? {
         didSet { startSelectionPolling() }
     }
 
+    /// The host draws its own menu for selected text, so the system shows none.
+    var hidesSelectionMenu = false
+
     private var selectionPollTimer: Timer?
+    private var lastSelectionFrame: CGRect?
     private var lastSelectionLocator: ReadiumShared.Locator?
     private var hasReportedEmptySelection = false
 
@@ -116,6 +120,7 @@ class EPUBViewController: ReaderViewController, SelectionActionHandlerDelegate {
         selectionPollTimer?.invalidate()
         selectionPollTimer = nil
         lastSelectionLocator = nil
+        lastSelectionFrame = nil
         hasReportedEmptySelection = false
         guard onSelectionChange != nil else { return }
 
@@ -135,14 +140,22 @@ class EPUBViewController: ReaderViewController, SelectionActionHandlerDelegate {
             // Readium's Locator is a struct, so comparing the highlighted text
             // and href is enough to detect a change and avoids re-reporting an
             // identical selection every tick.
+            // The frame tells the same word apart from another one like it.
             let unchanged = last.href == locator.href && last.text.highlight == highlight
+                && lastSelectionFrame == selection?.frame
             if unchanged { return }
         }
 
         lastSelectionLocator = locator
+        lastSelectionFrame = selection?.frame
         if locator == nil && hasReportedEmptySelection { return }
         hasReportedEmptySelection = locator == nil
-        onSelectionChange?(locator, highlight)
+        onSelectionChange?(locator, highlight, selection?.frame)
+    }
+
+    func clearSelection() {
+        epubNavigator.clearSelection()
+        pollSelection()
     }
 
     deinit {
@@ -202,7 +215,14 @@ class EPUBViewController: ReaderViewController, SelectionActionHandlerDelegate {
 
 }
 
-extension EPUBViewController: EPUBNavigatorDelegate {}
+extension EPUBViewController: EPUBNavigatorDelegate {
+  // Asked as each selection is made, which is sooner than the next poll.
+  func navigator(_ navigator: SelectableNavigator, shouldShowMenuForSelection selection: Selection) -> Bool {
+    guard hidesSelectionMenu else { return true }
+    DispatchQueue.main.async { [weak self] in self?.pollSelection() }
+    return false
+  }
+}
 
 extension EPUBViewController: UIGestureRecognizerDelegate {
 

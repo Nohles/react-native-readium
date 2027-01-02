@@ -66,6 +66,7 @@ namespace margelo::nitro::readium::views {
     nitro::ReactProp<std::optional<std::vector<CustomFont>>> customFonts;
     nitro::ReactProp<std::optional<std::vector<DecorationGroup>>> decorations;
     nitro::ReactProp<std::optional<std::vector<SelectionAction>>> selectionActions;
+    nitro::ReactProp<std::optional<bool>> hidesSelectionMenu;
     nitro::ReactProp<std::optional<std::vector<AudiobookBookmark>>> audiobookBookmarks;
     nitro::ReactProp<std::optional<ComicBoundaryPages>> comicBoundaryPages;
     nitro::ReactProp<std::optional<std::function<void(const Locator& /* locator */)>>> onLocationChange;
@@ -88,6 +89,7 @@ namespace margelo::nitro::readium::views {
              customFonts.hasSameValue(other.customFonts) &&
              decorations.hasSameValue(other.decorations) &&
              selectionActions.hasSameValue(other.selectionActions) &&
+             hidesSelectionMenu.hasSameValue(other.hidesSelectionMenu) &&
              audiobookBookmarks.hasSameValue(other.audiobookBookmarks) &&
              comicBoundaryPages.hasSameValue(other.comicBoundaryPages) &&
              onLocationChange.hasSameValue(other.onLocationChange) &&
@@ -111,6 +113,7 @@ namespace margelo::nitro::readium::views {
              customFonts.isProvided() ||
              decorations.isProvided() ||
              selectionActions.isProvided() ||
+             hidesSelectionMenu.isProvided() ||
              audiobookBookmarks.isProvided() ||
              comicBoundaryPages.isProvided() ||
              onLocationChange.isProvided() ||

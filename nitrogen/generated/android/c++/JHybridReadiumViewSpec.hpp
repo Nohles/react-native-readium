@@ -62,6 +62,8 @@ namespace margelo::nitro::readium {
     void setDecorations(const std::optional<std::vector<DecorationGroup>>& decorations) override;
     std::optional<std::vector<SelectionAction>> getSelectionActions() override;
     void setSelectionActions(const std::optional<std::vector<SelectionAction>>& selectionActions) override;
+    std::optional<bool> getHidesSelectionMenu() override;
+    void setHidesSelectionMenu(std::optional<bool> hidesSelectionMenu) override;
     std::optional<std::vector<AudiobookBookmark>> getAudiobookBookmarks() override;
     void setAudiobookBookmarks(const std::optional<std::vector<AudiobookBookmark>>& audiobookBookmarks) override;
     std::optional<ComicBoundaryPages> getComicBoundaryPages() override;
@@ -93,6 +95,7 @@ namespace margelo::nitro::readium {
     void goForward() override;
     void goBackward() override;
     std::shared_ptr<Promise<std::string>> evaluateJavaScript(const std::string& script) override;
+    void clearSelection() override;
     std::shared_ptr<Promise<PublicationSearchPage>> search(const std::string& query) override;
     std::shared_ptr<Promise<PublicationSearchPage>> searchNext() override;
     void cancelSearch() override;

@@ -210,6 +210,13 @@ namespace margelo::nitro::readium {
     inline void setSelectionActions(const std::optional<std::vector<SelectionAction>>& selectionActions) noexcept override {
       _swiftPart.setSelectionActions(selectionActions);
     }
+    inline std::optional<bool> getHidesSelectionMenu() noexcept override {
+      auto __result = _swiftPart.getHidesSelectionMenu();
+      return __result;
+    }
+    inline void setHidesSelectionMenu(std::optional<bool> hidesSelectionMenu) noexcept override {
+      _swiftPart.setHidesSelectionMenu(hidesSelectionMenu);
+    }
     inline std::optional<std::vector<AudiobookBookmark>> getAudiobookBookmarks() noexcept override {
       auto __result = _swiftPart.getAudiobookBookmarks();
       return __result;
@@ -322,6 +329,12 @@ namespace margelo::nitro::readium {
       }
       auto __value = std::move(__result.value());
       return __value;
+    }
+    inline void clearSelection() override {
+      auto __result = _swiftPart.clearSelection();
+      if (__result.hasError()) [[unlikely]] {
+        std::rethrow_exception(__result.error());
+      }
     }
     inline std::shared_ptr<Promise<PublicationSearchPage>> search(const std::string& query) override {
       auto __result = _swiftPart.search(query);

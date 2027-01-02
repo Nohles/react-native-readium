@@ -24,6 +24,8 @@ export type ReadiumViewRef = {
   goBackward: () => void;
   /** Runs a script in the EPUB page on screen; resolves with its string result, or "". */
   evaluateJavaScript: (script: string) => Promise<string>;
+  /** Lets go of the selected text. */
+  clearSelection: () => void;
   search: (query: string) => Promise<PublicationSearchPage>;
   searchNext: () => Promise<PublicationSearchPage>;
   cancelSearch: () => void;
@@ -42,6 +44,8 @@ export type ReadiumProps = {
   customFonts?: CustomFont[];
   decorations?: DecorationGroup[];
   selectionActions?: SelectionAction[];
+  /** iOS: leaves out the system's menu for selected text. Set it before the book opens. */
+  hidesSelectionMenu?: boolean;
   audiobookBookmarks?: AudiobookBookmark[];
   /**
    * Chapter boundary pages for the comic reader's scroll modes. Paginated

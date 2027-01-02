@@ -16,6 +16,7 @@ public protocol HybridReadiumViewSpec_protocol: HybridObject, HybridView {
   var customFonts: [CustomFont]? { get set }
   var decorations: [DecorationGroup]? { get set }
   var selectionActions: [SelectionAction]? { get set }
+  var hidesSelectionMenu: Bool? { get set }
   var audiobookBookmarks: [AudiobookBookmark]? { get set }
   var comicBoundaryPages: ComicBoundaryPages? { get set }
   var onLocationChange: ((_ locator: Locator) -> Void)? { get set }
@@ -34,6 +35,7 @@ public protocol HybridReadiumViewSpec_protocol: HybridObject, HybridView {
   func goForward() throws -> Void
   func goBackward() throws -> Void
   func evaluateJavaScript(script: String) throws -> Promise<String>
+  func clearSelection() throws -> Void
   func search(query: String) throws -> Promise<PublicationSearchPage>
   func searchNext() throws -> Promise<PublicationSearchPage>
   func cancelSearch() throws -> Void

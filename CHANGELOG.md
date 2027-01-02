@@ -1,3 +1,12 @@
+# 5.0.0-rc.52
+
+### Features
+
+- iOS: `hidesSelectionMenu` leaves out the system's text selection menu, so an
+  app can draw its own. `onSelectionChange` now includes `rect`, where the
+  selection sits in the view, and `clearSelection()` lets go of the selected
+  text. Android keeps its own selection toolbar and reports no `rect`.
+
 # 5.0.0-rc.51
 
 ### Fixes

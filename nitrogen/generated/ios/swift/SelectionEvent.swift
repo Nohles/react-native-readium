@@ -18,7 +18,7 @@ public extension SelectionEvent {
   /**
    * Create a new instance of `SelectionEvent`.
    */
-  init(locator: Locator?, selectedText: String?) {
+  init(locator: Locator?, selectedText: String?, rect: Rect?) {
     self.init({ () -> bridge.std__optional_Locator_ in
       if let __unwrappedValue = locator {
         return bridge.create_std__optional_Locator_(__unwrappedValue)
@@ -28,6 +28,12 @@ public extension SelectionEvent {
     }(), { () -> bridge.std__optional_std__string_ in
       if let __unwrappedValue = selectedText {
         return bridge.create_std__optional_std__string_(std.string(__unwrappedValue))
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_Rect_ in
+      if let __unwrappedValue = rect {
+        return bridge.create_std__optional_Rect_(__unwrappedValue)
       } else {
         return .init()
       }
@@ -49,5 +55,10 @@ public extension SelectionEvent {
         return nil
       }
     }()
+  }
+  
+  @inline(__always)
+  var rect: Rect? {
+    return self.__rect.value
   }
 }

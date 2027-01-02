@@ -134,6 +134,12 @@ using namespace margelo::nitro::readium::views;
           : !newViewProps.selectionActions.hasSameValue(oldViewProps->selectionActions)) {
       swiftPart.setSelectionActions(newViewProps.selectionActions.get());
     }
+    // hidesSelectionMenu: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.hidesSelectionMenu.isProvided()
+          : !newViewProps.hidesSelectionMenu.hasSameValue(oldViewProps->hidesSelectionMenu)) {
+      swiftPart.setHidesSelectionMenu(newViewProps.hidesSelectionMenu.get());
+    }
     // audiobookBookmarks: optional
     if (oldViewProps == nullptr
           ? newViewProps.audiobookBookmarks.isProvided()

@@ -301,6 +301,15 @@ namespace margelo::nitro::readium {
       return __array;
     }(selectionActions.value()) : nullptr);
   }
+  std::optional<bool> JHybridReadiumViewSpec::getHidesSelectionMenu() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JBoolean>()>("getHidesSelectionMenu");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional(static_cast<bool>(__result->value())) : std::nullopt;
+  }
+  void JHybridReadiumViewSpec::setHidesSelectionMenu(std::optional<bool> hidesSelectionMenu) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<jni::JBoolean> /* hidesSelectionMenu */)>("setHidesSelectionMenu");
+    method(_javaPart, hidesSelectionMenu.has_value() ? jni::JBoolean::valueOf(hidesSelectionMenu.value()) : nullptr);
+  }
   std::optional<std::vector<AudiobookBookmark>> JHybridReadiumViewSpec::getAudiobookBookmarks() {
     static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<jni::JArrayClass<JAudiobookBookmark>>()>("getAudiobookBookmarks");
     auto __result = method(_javaPart);
@@ -536,6 +545,10 @@ namespace margelo::nitro::readium {
       });
       return __promise;
     }();
+  }
+  void JHybridReadiumViewSpec::clearSelection() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void()>("clearSelection");
+    method(_javaPart);
   }
   std::shared_ptr<Promise<PublicationSearchPage>> JHybridReadiumViewSpec::search(const std::string& query) {
     static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JPromise::javaobject>(jni::alias_ref<jni::JString> /* query */)>("search");

@@ -138,6 +138,8 @@ class EpubReaderFragment : VisualReaderFragment() {
         super.onCreate(savedInstanceState)
     }
 
+    fun selectableNavigator(): SelectableNavigator? = navigator as? SelectableNavigator
+
     /** The script's string result, or "" for anything else. */
     suspend fun evaluateJavaScript(script: String): String {
         val raw = navigatorFragment.evaluateJavascript(script) ?: return ""

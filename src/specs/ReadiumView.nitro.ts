@@ -242,6 +242,8 @@ export interface DecorationActivatedEvent {
 export interface SelectionEvent {
   locator?: Locator;
   selectedText?: string;
+  /** Where the selection is in the view. iOS only. */
+  rect?: Rect;
 }
 
 export interface SelectionActionEvent {
@@ -340,6 +342,11 @@ export interface ReadiumViewProps extends HybridViewProps {
   customFonts?: CustomFont[];
   decorations?: DecorationGroup[];
   selectionActions?: SelectionAction[];
+  /**
+   * iOS: leaves out the system's menu for selected text, for a host that draws
+   * its own from `onSelectionChange`. Set it before the book opens.
+   */
+  hidesSelectionMenu?: boolean;
   audiobookBookmarks?: AudiobookBookmark[];
   comicBoundaryPages?: ComicBoundaryPages;
   onLocationChange?: (locator: Locator) => void;
@@ -363,6 +370,8 @@ export interface ReadiumViewMethods extends HybridViewMethods {
    * returns, or "" when it returns something else or no page is showing.
    */
   evaluateJavaScript(script: string): Promise<string>;
+  /** Lets go of the selected text. */
+  clearSelection(): void;
   search(query: string): Promise<PublicationSearchPage>;
   searchNext(): Promise<PublicationSearchPage>;
   cancelSearch(): void;
