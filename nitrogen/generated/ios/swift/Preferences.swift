@@ -18,7 +18,7 @@ public extension Preferences {
   /**
    * Create a new instance of `Preferences`.
    */
-  init(backgroundColor: String?, columnCount: String?, fit: String?, fontFamily: String?, fontSize: Double?, fontWeight: Double?, hyphens: Bool?, imageFilter: String?, language: String?, letterSpacing: Double?, ligatures: Bool?, linkColor: String?, lineHeight: Double?, pageMargins: Double?, paragraphIndent: Double?, paragraphSpacing: Double?, publisherStyles: Bool?, readingProgression: String?, scroll: Bool?, spread: String?, textAlign: String?, textColor: String?, textNormalization: Bool?, theme: String?, typeScale: Double?, verticalText: Bool?, wordSpacing: Double?, merging: Bool?, comicReadingMode: String?, comicScaleType: String?, comicStretchSmallPages: Bool?, comicWidthLimitEnabled: Bool?, comicWidthLimitPercent: Double?, comicScrollAmountPercent: Double?, comicSpreadCoverAlone: Bool?, comicSpreadShift: Bool?, comicImagePreloadAmount: Double?) {
+  init(backgroundColor: String?, columnCount: String?, fit: String?, fontFamily: String?, fontSize: Double?, fontWeight: Double?, hyphens: Bool?, imageFilter: String?, language: String?, letterSpacing: Double?, ligatures: Bool?, linkColor: String?, lineHeight: Double?, pageMargins: Double?, paragraphIndent: Double?, paragraphSpacing: Double?, publisherStyles: Bool?, readingProgression: String?, scroll: Bool?, spread: String?, textAlign: String?, textColor: String?, textNormalization: Bool?, theme: String?, typeScale: Double?, verticalText: Bool?, wordSpacing: Double?, merging: Bool?, comicReadingMode: String?, comicScaleType: String?, comicStretchSmallPages: Bool?, comicWidthLimitEnabled: Bool?, comicWidthLimitPercent: Double?, comicScrollAmountPercent: Double?, comicSpreadCoverAlone: Bool?, comicSpreadShift: Bool?, comicAdaptive: Bool?, comicImagePreloadAmount: Double?) {
     self.init({ () -> bridge.std__optional_std__string_ in
       if let __unwrappedValue = backgroundColor {
         return bridge.create_std__optional_std__string_(std.string(__unwrappedValue))
@@ -231,6 +231,12 @@ public extension Preferences {
       }
     }(), { () -> bridge.std__optional_bool_ in
       if let __unwrappedValue = comicSpreadShift {
+        return bridge.create_std__optional_bool_(__unwrappedValue)
+      } else {
+        return .init()
+      }
+    }(), { () -> bridge.std__optional_bool_ in
+      if let __unwrappedValue = comicAdaptive {
         return bridge.create_std__optional_bool_(__unwrappedValue)
       } else {
         return .init()
@@ -669,6 +675,18 @@ public extension Preferences {
     return { () -> Bool? in
       if bridge.has_value_std__optional_bool_(self.__comicSpreadShift) {
         let __unwrapped = bridge.get_std__optional_bool_(self.__comicSpreadShift)
+        return __unwrapped
+      } else {
+        return nil
+      }
+    }()
+  }
+  
+  @inline(__always)
+  var comicAdaptive: Bool? {
+    return { () -> Bool? in
+      if bridge.has_value_std__optional_bool_(self.__comicAdaptive) {
+        let __unwrapped = bridge.get_std__optional_bool_(self.__comicAdaptive)
         return __unwrapped
       } else {
         return nil

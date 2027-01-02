@@ -43,6 +43,8 @@ namespace margelo::nitro::readium { struct SelectionActionEvent; }
 namespace margelo::nitro::readium { struct AudiobookPlaybackState; }
 // Forward declaration of `AudiobookBookmarkChangeEvent` to properly resolve imports.
 namespace margelo::nitro::readium { struct AudiobookBookmarkChangeEvent; }
+// Forward declaration of `ComicLayoutEvent` to properly resolve imports.
+namespace margelo::nitro::readium { struct ComicLayoutEvent; }
 // Forward declaration of `ComicBoundaryChangeEvent` to properly resolve imports.
 namespace margelo::nitro::readium { struct ComicBoundaryChangeEvent; }
 // Forward declaration of `ComicBoundaryActionEvent` to properly resolve imports.
@@ -68,6 +70,7 @@ namespace margelo::nitro::readium { struct PublicationSearchPage; }
 #include "SelectionActionEvent.hpp"
 #include "AudiobookPlaybackState.hpp"
 #include "AudiobookBookmarkChangeEvent.hpp"
+#include "ComicLayoutEvent.hpp"
 #include "ComicBoundaryChangeEvent.hpp"
 #include "ComicBoundaryActionEvent.hpp"
 #include <string>
@@ -135,6 +138,8 @@ namespace margelo::nitro::readium {
       virtual void setOnAudiobookPlaybackStateChange(const std::optional<std::function<void(const AudiobookPlaybackState& /* state */)>>& onAudiobookPlaybackStateChange) = 0;
       virtual std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>> getOnAudiobookBookmarkChange() = 0;
       virtual void setOnAudiobookBookmarkChange(const std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>>& onAudiobookBookmarkChange) = 0;
+      virtual std::optional<std::function<void(const ComicLayoutEvent& /* event */)>> getOnComicLayoutChange() = 0;
+      virtual void setOnComicLayoutChange(const std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>& onComicLayoutChange) = 0;
       virtual std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>> getOnComicBoundaryChange() = 0;
       virtual void setOnComicBoundaryChange(const std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>>& onComicBoundaryChange) = 0;
       virtual std::optional<std::function<void(const ComicBoundaryActionEvent& /* event */)>> getOnComicBoundaryAction() = 0;

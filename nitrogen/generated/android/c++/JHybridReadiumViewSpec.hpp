@@ -84,6 +84,8 @@ namespace margelo::nitro::readium {
     void setOnAudiobookPlaybackStateChange(const std::optional<std::function<void(const AudiobookPlaybackState& /* state */)>>& onAudiobookPlaybackStateChange) override;
     std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>> getOnAudiobookBookmarkChange() override;
     void setOnAudiobookBookmarkChange(const std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>>& onAudiobookBookmarkChange) override;
+    std::optional<std::function<void(const ComicLayoutEvent& /* event */)>> getOnComicLayoutChange() override;
+    void setOnComicLayoutChange(const std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>& onComicLayoutChange) override;
     std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>> getOnComicBoundaryChange() override;
     void setOnComicBoundaryChange(const std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>>& onComicBoundaryChange) override;
     std::optional<std::function<void(const ComicBoundaryActionEvent& /* event */)>> getOnComicBoundaryAction() override;

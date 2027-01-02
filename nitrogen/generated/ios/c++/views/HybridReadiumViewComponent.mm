@@ -200,6 +200,12 @@ using namespace margelo::nitro::readium::views;
           : !newViewProps.onAudiobookBookmarkChange.hasSameValue(oldViewProps->onAudiobookBookmarkChange)) {
       swiftPart.setOnAudiobookBookmarkChange(newViewProps.onAudiobookBookmarkChange.get());
     }
+    // onComicLayoutChange: optional
+    if (oldViewProps == nullptr
+          ? newViewProps.onComicLayoutChange.isProvided()
+          : !newViewProps.onComicLayoutChange.hasSameValue(oldViewProps->onComicLayoutChange)) {
+      swiftPart.setOnComicLayoutChange(newViewProps.onComicLayoutChange.get());
+    }
     // onComicBoundaryChange: optional
     if (oldViewProps == nullptr
           ? newViewProps.onComicBoundaryChange.isProvided()

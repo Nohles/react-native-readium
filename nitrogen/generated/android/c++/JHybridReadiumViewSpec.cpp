@@ -69,6 +69,8 @@ namespace margelo::nitro::readium { struct SelectionActionEvent; }
 namespace margelo::nitro::readium { struct AudiobookPlaybackState; }
 // Forward declaration of `AudiobookBookmarkChangeEvent` to properly resolve imports.
 namespace margelo::nitro::readium { struct AudiobookBookmarkChangeEvent; }
+// Forward declaration of `ComicLayoutEvent` to properly resolve imports.
+namespace margelo::nitro::readium { struct ComicLayoutEvent; }
 // Forward declaration of `ComicBoundaryChangeEvent` to properly resolve imports.
 namespace margelo::nitro::readium { struct ComicBoundaryChangeEvent; }
 // Forward declaration of `ComicBoundaryActionEvent` to properly resolve imports.
@@ -152,6 +154,9 @@ namespace margelo::nitro::readium { struct PublicationSearchPage; }
 #include "AudiobookBookmarkChangeEvent.hpp"
 #include "JFunc_void_AudiobookBookmarkChangeEvent.hpp"
 #include "JAudiobookBookmarkChangeEvent.hpp"
+#include "ComicLayoutEvent.hpp"
+#include "JFunc_void_ComicLayoutEvent.hpp"
+#include "JComicLayoutEvent.hpp"
 #include "ComicBoundaryChangeEvent.hpp"
 #include "JFunc_void_ComicBoundaryChangeEvent.hpp"
 #include "JComicBoundaryChangeEvent.hpp"
@@ -481,6 +486,23 @@ namespace margelo::nitro::readium {
   void JHybridReadiumViewSpec::setOnAudiobookBookmarkChange(const std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>>& onAudiobookBookmarkChange) {
     static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_AudiobookBookmarkChangeEvent::javaobject> /* onAudiobookBookmarkChange */)>("setOnAudiobookBookmarkChange_cxx");
     method(_javaPart, onAudiobookBookmarkChange.has_value() ? JFunc_void_AudiobookBookmarkChangeEvent_cxx::fromCpp(onAudiobookBookmarkChange.value()) : nullptr);
+  }
+  std::optional<std::function<void(const ComicLayoutEvent& /* event */)>> JHybridReadiumViewSpec::getOnComicLayoutChange() {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_ComicLayoutEvent::javaobject>()>("getOnComicLayoutChange_cxx");
+    auto __result = method(_javaPart);
+    return __result != nullptr ? std::make_optional([&]() -> std::function<void(const ComicLayoutEvent& /* event */)> {
+      if (__result->isInstanceOf(JFunc_void_ComicLayoutEvent_cxx::javaClassStatic())) [[likely]] {
+        auto downcast = jni::static_ref_cast<JFunc_void_ComicLayoutEvent_cxx::javaobject>(__result);
+        return downcast->cthis()->getFunction();
+      } else {
+        auto __resultRef = jni::make_global(__result);
+        return JNICallable<JFunc_void_ComicLayoutEvent, void(ComicLayoutEvent)>(std::move(__resultRef));
+      }
+    }()) : std::nullopt;
+  }
+  void JHybridReadiumViewSpec::setOnComicLayoutChange(const std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>& onComicLayoutChange) {
+    static const auto method = _javaPart->javaClassStatic()->getMethod<void(jni::alias_ref<JFunc_void_ComicLayoutEvent::javaobject> /* onComicLayoutChange */)>("setOnComicLayoutChange_cxx");
+    method(_javaPart, onComicLayoutChange.has_value() ? JFunc_void_ComicLayoutEvent_cxx::fromCpp(onComicLayoutChange.value()) : nullptr);
   }
   std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>> JHybridReadiumViewSpec::getOnComicBoundaryChange() {
     static const auto method = _javaPart->javaClassStatic()->getMethod<jni::local_ref<JFunc_void_ComicBoundaryChangeEvent::javaobject>()>("getOnComicBoundaryChange_cxx");

@@ -104,6 +104,8 @@ namespace margelo::nitro::readium {
       jni::local_ref<jni::JBoolean> comicSpreadCoverAlone = this->getFieldValue(fieldComicSpreadCoverAlone);
       static const auto fieldComicSpreadShift = clazz->getField<jni::JBoolean>("comicSpreadShift");
       jni::local_ref<jni::JBoolean> comicSpreadShift = this->getFieldValue(fieldComicSpreadShift);
+      static const auto fieldComicAdaptive = clazz->getField<jni::JBoolean>("comicAdaptive");
+      jni::local_ref<jni::JBoolean> comicAdaptive = this->getFieldValue(fieldComicAdaptive);
       static const auto fieldComicImagePreloadAmount = clazz->getField<jni::JDouble>("comicImagePreloadAmount");
       jni::local_ref<jni::JDouble> comicImagePreloadAmount = this->getFieldValue(fieldComicImagePreloadAmount);
       return Preferences(
@@ -143,6 +145,7 @@ namespace margelo::nitro::readium {
         comicScrollAmountPercent != nullptr ? std::make_optional(comicScrollAmountPercent->value()) : std::nullopt,
         comicSpreadCoverAlone != nullptr ? std::make_optional(static_cast<bool>(comicSpreadCoverAlone->value())) : std::nullopt,
         comicSpreadShift != nullptr ? std::make_optional(static_cast<bool>(comicSpreadShift->value())) : std::nullopt,
+        comicAdaptive != nullptr ? std::make_optional(static_cast<bool>(comicAdaptive->value())) : std::nullopt,
         comicImagePreloadAmount != nullptr ? std::make_optional(comicImagePreloadAmount->value()) : std::nullopt
       );
     }
@@ -153,7 +156,7 @@ namespace margelo::nitro::readium {
      */
     [[maybe_unused]]
     static jni::local_ref<JPreferences::javaobject> fromCpp(const Preferences& value) {
-      using JSignature = JPreferences(jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JDouble>);
+      using JSignature = JPreferences(jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JString>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JDouble>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JBoolean>, jni::alias_ref<jni::JDouble>);
       static const auto clazz = javaClassStatic();
       static const auto create = clazz->getStaticMethod<JSignature>("fromCpp");
       return create(
@@ -194,6 +197,7 @@ namespace margelo::nitro::readium {
         value.comicScrollAmountPercent.has_value() ? jni::JDouble::valueOf(value.comicScrollAmountPercent.value()) : nullptr,
         value.comicSpreadCoverAlone.has_value() ? jni::JBoolean::valueOf(value.comicSpreadCoverAlone.value()) : nullptr,
         value.comicSpreadShift.has_value() ? jni::JBoolean::valueOf(value.comicSpreadShift.value()) : nullptr,
+        value.comicAdaptive.has_value() ? jni::JBoolean::valueOf(value.comicAdaptive.value()) : nullptr,
         value.comicImagePreloadAmount.has_value() ? jni::JDouble::valueOf(value.comicImagePreloadAmount.value()) : nullptr
       );
     }

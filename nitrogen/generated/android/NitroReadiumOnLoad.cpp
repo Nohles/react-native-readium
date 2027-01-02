@@ -26,6 +26,7 @@
 #include "JFunc_void_SelectionEvent.hpp"
 #include "JFunc_void_SelectionActionEvent.hpp"
 #include "JFunc_void_AudiobookPlaybackState.hpp"
+#include "JFunc_void_ComicLayoutEvent.hpp"
 #include "JFunc_void_ComicBoundaryChangeEvent.hpp"
 #include "JFunc_void_ComicBoundaryActionEvent.hpp"
 #include "views/JHybridReadiumViewStateUpdater.hpp"
@@ -72,6 +73,7 @@ void registerAllNatives() {
   margelo::nitro::readium::JFunc_void_SelectionEvent_cxx::registerNatives();
   margelo::nitro::readium::JFunc_void_SelectionActionEvent_cxx::registerNatives();
   margelo::nitro::readium::JFunc_void_AudiobookPlaybackState_cxx::registerNatives();
+  margelo::nitro::readium::JFunc_void_ComicLayoutEvent_cxx::registerNatives();
   margelo::nitro::readium::JFunc_void_ComicBoundaryChangeEvent_cxx::registerNatives();
   margelo::nitro::readium::JFunc_void_ComicBoundaryActionEvent_cxx::registerNatives();
   margelo::nitro::readium::views::JHybridReadiumViewStateUpdater::registerNatives();

@@ -34,6 +34,8 @@ namespace margelo::nitro::readium { struct ComicBoundaryChangeEvent; }
 namespace margelo::nitro::readium { struct ComicBoundaryPage; }
 // Forward declaration of `ComicBoundaryPages` to properly resolve imports.
 namespace margelo::nitro::readium { struct ComicBoundaryPages; }
+// Forward declaration of `ComicLayoutEvent` to properly resolve imports.
+namespace margelo::nitro::readium { struct ComicLayoutEvent; }
 // Forward declaration of `Contributor` to properly resolve imports.
 namespace margelo::nitro::readium { struct Contributor; }
 // Forward declaration of `CustomFont` to properly resolve imports.
@@ -101,6 +103,7 @@ namespace margelo::nitro::readium { struct Subject; }
 #include "ComicBoundaryChangeEvent.hpp"
 #include "ComicBoundaryPage.hpp"
 #include "ComicBoundaryPages.hpp"
+#include "ComicLayoutEvent.hpp"
 #include "Contributor.hpp"
 #include "CustomFont.hpp"
 #include "Decoration.hpp"

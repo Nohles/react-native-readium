@@ -21,6 +21,7 @@
     "onSelectionAction": true,
     "onAudiobookPlaybackStateChange": true,
     "onAudiobookBookmarkChange": true,
+    "onComicLayoutChange": true,
     "onComicBoundaryChange": true,
     "onComicBoundaryAction": true,
     "hybridRef": true

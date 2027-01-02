@@ -28,6 +28,13 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
   private var pageConstraints: [Int: (width: NSLayoutConstraint, height: NSLayoutConstraint)] = [:]
   private var initialLocator: ReadiumShared.Locator?
   private var currentIndex = 0
+  // A spread's cursor and saved progress name opposite ends. Neither replaces
+  // the page a reader opened or picked while looking at a pair.
+  private var focusedPage: Int?
+  private var reportedSpreadMode: Bool?
+  private var reportedFocus: Int?
+  private var reportedTabletop: CGFloat?
+  var onLayoutChange: ((ComicLayoutEvent) -> Void)?
   private var preferences: Preferences?
   /// Double-page pairing, rebuilt when the spread preferences change.
   private var spreadLayout: ComicSpreadLayout?
@@ -81,6 +88,14 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     super.viewDidLoad()
     applyTheme()
     configureScrollView()
+    #if compiler(>=6.4)
+    if #available(iOS 27.1, *) {
+      view.addInteraction(UIHingeInteraction { [weak self] _, _ in
+        guard let self, self.preferences?.comicAdaptive == true else { return }
+        self.view.setNeedsLayout()
+      })
+    }
+    #endif
     configureLoadingIndicator()
     Task { await loadImages() }
   }
@@ -88,13 +103,24 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
     applyLayoutForCurrentPreferences()
+    reportLayout()
   }
 
   func updatePreferences(_ preferences: Preferences) {
+    let target = isPaginatedMode && self.preferences?.comicAdaptive == true
+      ? focusedPage ?? currentIndex : currentIndex
     let changedPagination = self.preferences?.scroll != preferences.scroll
+    if (self.preferences?.comicAdaptive == true) != (preferences.comicAdaptive == true) {
+      // Switching to a scrolling layout also changes who owns the page width.
+      for constraints in pageConstraints.values {
+        NSLayoutConstraint.deactivate([constraints.width, constraints.height])
+      }
+      pageConstraints.removeAll()
+    }
     if self.preferences?.comicSpreadCoverAlone != preferences.comicSpreadCoverAlone
       || self.preferences?.comicSpreadShift != preferences.comicSpreadShift {
       spreadLayout = nil
+      reportedSpreadMode = nil
     }
     self.preferences = preferences
     guard isViewLoaded else { return }
@@ -104,7 +130,7 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
       rebuildArrangedSubviews()
     }
     applyLayoutForCurrentPreferences()
-    navigateToIndex(currentIndex, animated: false, emit: false)
+    navigateToIndex(target, animated: false, emit: false)
   }
 
   /// Sets the chapter boundary pages. Adding or removing one keeps the
@@ -219,6 +245,9 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     tapRecognizer.cancelsTouchesInView = false
     tapRecognizer.delegate = self
     scrollView.addGestureRecognizer(tapRecognizer)
+    let focus = UILongPressGestureRecognizer(target: self, action: #selector(focusPage(_:)))
+    focus.delegate = self
+    scrollView.addGestureRecognizer(focus)
 
     stackView.translatesAutoresizingMaskIntoConstraints = false
     stackView.alignment = .center
@@ -243,6 +272,39 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     // While zoomed the content is scaled and offset; report where the finger
     // is on screen so tap zones still match what the reader sees.
     onTap?(recognizer.location(in: isZoomed ? view : scrollView))
+  }
+
+  @objc private func focusPage(_ gesture: UILongPressGestureRecognizer) {
+    guard gesture.state == .began, preferences?.comicAdaptive == true, isSpreadPaging,
+          let page = visiblePageIndices.first(where: {
+            imageViews[$0].bounds.contains(gesture.location(in: imageViews[$0]))
+          }) else { return }
+    focusedPage = page
+    reportLayout(focusGesture: true)
+    UISelectionFeedbackGenerator().selectionChanged()
+  }
+
+  private func reportLayout(focusGesture: Bool = false) {
+    guard preferences?.comicAdaptive == true, isPaginatedMode, let focusedPage else {
+      reportedSpreadMode = nil
+      reportedFocus = nil
+      return
+    }
+    let regrouped = reportedSpreadMode != isSpreadPaging
+    let tabletop = paneLayout.tabletopTop
+    guard regrouped || focusGesture || reportedFocus != focusedPage || reportedTabletop != tabletop else { return }
+    reportedTabletop = tabletop
+    let starts: [Double]? = regrouped
+      ? (isSpreadPaging ? spreads().spreads.map { Double($0[0]) } : []) : nil
+    reportedSpreadMode = isSpreadPaging
+    reportedFocus = focusedPage
+    onLayoutChange?(ComicLayoutEvent(focusIndex: Double(focusedPage),
+                                     pageCount: Double(links.count), spreadStarts: starts,
+                                     tabletopTop: tabletop.map { Double($0) }, focusGesture: focusGesture))
+  }
+
+  private var zoomViewport: CGSize {
+    preferences?.comicAdaptive == true && isPaginatedMode ? paneLayout.frame.size : scrollView.bounds.size
   }
 
   private var isZoomed: Bool {
@@ -285,6 +347,7 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     let startIndex = initialLocator.flatMap(index(for:)) ?? 0
     await MainActor.run {
       currentIndex = startIndex
+      focusedPage = startIndex
       warmer = ComicPageWarmer { [weak self] index in
         guard let self else { throw CancellationError() }
         try await self.warmPage(index)
@@ -519,6 +582,8 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     }
     let imageView = imageViews[index]
     let width = imageView.widthAnchor.constraint(equalToConstant: size.width)
+    // The stack owns the available slot during a resize.
+    if preferences?.comicAdaptive == true && isPaginatedMode { width.priority = .defaultHigh }
     let height = imageView.heightAnchor.constraint(equalToConstant: size.height)
     NSLayoutConstraint.activate([width, height])
     pageConstraints[index] = (width, height)
@@ -664,15 +729,25 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     if isZoomed {
       // Re-laying out under a zoom transform would fight it; keep the zoomed
       // layout until the viewport itself changes (e.g. rotation).
-      if zoomedViewport == nil || zoomedViewport == scrollView.bounds.size { return }
+      if zoomedViewport == nil || zoomedViewport == zoomViewport { return }
       resetZoom()
     }
 
     clearImageSizeConstraints()
 
+    let adaptive = isPaginatedMode && preferences?.comicAdaptive == true
+    let frame = adaptive ? paneLayout.frame : view.bounds
+    stackView.isLayoutMarginsRelativeArrangement = adaptive
+    if adaptive {
+      stackView.insetsLayoutMarginsFromSafeArea = false
+      let margins = UIEdgeInsets(top: frame.minY, left: frame.minX,
+                                 bottom: view.bounds.height - frame.maxY,
+                                 right: view.bounds.width - frame.maxX)
+      if stackView.layoutMargins != margins { stackView.layoutMargins = margins }
+    }
     stackView.spacing = gap
     stackView.axis = isPaginatedMode || isHorizontalScrollMode ? .horizontal : .vertical
-    stackView.distribution = isPaginatedMode ? .equalCentering : .fill
+    stackView.distribution = adaptive ? .fillEqually : (isPaginatedMode ? .equalCentering : .fill)
     scrollView.isPagingEnabled = isPaginatedMode && !isZoomed
     applyTheme()
     applyScrollAxisPolicy()
@@ -718,6 +793,7 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     guard !links.isEmpty else { return }
     // A saved locator names a spread's last page; the cursor sits on its first.
     let clamped = min(max(index, 0), links.count - 1)
+    focusedPage = clamped
     setCurrentIndex(isSpreadPaging ? spreads().spread(containing: clamped).first ?? clamped : clamped)
 
     if isPaginatedMode {
@@ -748,6 +824,7 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
       }
     }
 
+    reportLayout()
     if emit {
       subject.send(locator(for: progressIndex(currentIndex)))
     }
@@ -862,7 +939,8 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
   }
 
   private var gap: CGFloat {
-    CGFloat(max(preferences?.pageMargins ?? 0, 0) * 16)
+    let requested = CGFloat(max(preferences?.pageMargins ?? 0, 0) * 16)
+    return preferences?.comicAdaptive == true && isPaginatedMode ? paneLayout.gap : requested
   }
 
   private var readerBackgroundColor: UIColor {
@@ -882,7 +960,27 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
     configureBoundaryViews()
   }
 
+  // Work in view coordinates. A status rail can leave less room on one
+  // side of the fold, so size both pages against the narrower half.
+  private var division: CGRect? {
+    #if compiler(>=6.4)
+    if #available(iOS 27.1, *) {
+      return view.reservedRegions(kind: .division).first(where: { $0.isActive })?.frame
+    }
+    #endif
+    return nil
+  }
+
+  private var paneLayout: ComicPaneLayout {
+    let safe = view.safeAreaLayoutGuide.layoutFrame
+    return ComicPaneLayout(safe: safe.isEmpty ? view.bounds : safe, division: division,
+                           paired: visiblePageIndices.count == 2,
+                           requestedGap: CGFloat(max(preferences?.pageMargins ?? 0, 0) * 16))
+  }
+
   private func displayedImageSize(for naturalSize: CGSize, viewport: CGSize) -> CGSize {
+    let adaptive = preferences?.comicAdaptive == true && isPaginatedMode
+    let viewport = adaptive ? paneLayout.frame.size : viewport
     let naturalWidth = max(naturalSize.width, 1)
     let naturalHeight = max(naturalSize.height, 1)
     // A cover or a stored two-page spread shows alone at full width.
@@ -922,7 +1020,7 @@ final class ComicImageViewController: UIViewController, ReadiumReaderHosting {
       ? scale
       : min(scale, 1)
     return CGSize(
-      width: max(1, naturalWidth * effectiveScale),
+      width: adaptive ? pageWidth : max(1, naturalWidth * effectiveScale),
       height: max(1, naturalHeight * effectiveScale)
     )
   }
@@ -1018,7 +1116,7 @@ extension ComicImageViewController: UIScrollViewDelegate {
     // Paging snaps to viewport-sized pages, which would fight panning a
     // zoomed spread; restore it once the reader zooms back out.
     if isZoomed {
-      if zoomedViewport == nil { zoomedViewport = scrollView.bounds.size }
+      if zoomedViewport == nil { zoomedViewport = zoomViewport }
       scrollView.isPagingEnabled = false
     } else {
       zoomedViewport = nil
@@ -1037,6 +1135,9 @@ extension ComicImageViewController: UIScrollViewDelegate {
 extension ComicImageViewController: UIGestureRecognizerDelegate {
   /// Boundary page buttons handle their own touches; they are not tap zones.
   func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+    if gestureRecognizer is UILongPressGestureRecognizer {
+      guard preferences?.comicAdaptive == true, isSpreadPaging, visiblePageIndices.count == 2, !isZoomed else { return false }
+    }
     var view = touch.view
     while let current = view, current !== scrollView {
       if current is UIControl { return false }

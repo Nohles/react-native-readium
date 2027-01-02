@@ -194,6 +194,20 @@ abstract class HybridReadiumViewSpec: HybridView() {
       onAudiobookBookmarkChange = value?.let { it }
     }
   
+  abstract var onComicLayoutChange: ((event: ComicLayoutEvent) -> Unit)?
+  
+  private var onComicLayoutChange_cxx: Func_void_ComicLayoutEvent?
+    @Keep
+    @DoNotStrip
+    get() {
+      return onComicLayoutChange?.let { Func_void_ComicLayoutEvent_java(it) }
+    }
+    @Keep
+    @DoNotStrip
+    set(value) {
+      onComicLayoutChange = value?.let { it }
+    }
+  
   abstract var onComicBoundaryChange: ((event: ComicBoundaryChangeEvent) -> Unit)?
   
   private var onComicBoundaryChange_cxx: Func_void_ComicBoundaryChangeEvent?

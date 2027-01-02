@@ -27,6 +27,7 @@ public protocol HybridReadiumViewSpec_protocol: HybridObject, HybridView {
   var onSelectionAction: ((_ event: SelectionActionEvent) -> Void)? { get set }
   var onAudiobookPlaybackStateChange: ((_ state: AudiobookPlaybackState) -> Void)? { get set }
   var onAudiobookBookmarkChange: ((_ event: AudiobookBookmarkChangeEvent) -> Void)? { get set }
+  var onComicLayoutChange: ((_ event: ComicLayoutEvent) -> Void)? { get set }
   var onComicBoundaryChange: ((_ event: ComicBoundaryChangeEvent) -> Void)? { get set }
   var onComicBoundaryAction: ((_ event: ComicBoundaryActionEvent) -> Void)? { get set }
 

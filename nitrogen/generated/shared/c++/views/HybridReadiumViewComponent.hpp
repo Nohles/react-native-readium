@@ -35,6 +35,7 @@
 #include "SelectionActionEvent.hpp"
 #include "AudiobookPlaybackState.hpp"
 #include "AudiobookBookmarkChangeEvent.hpp"
+#include "ComicLayoutEvent.hpp"
 #include "ComicBoundaryChangeEvent.hpp"
 #include "ComicBoundaryActionEvent.hpp"
 #include <memory>
@@ -77,6 +78,7 @@ namespace margelo::nitro::readium::views {
     nitro::ReactProp<std::optional<std::function<void(const SelectionActionEvent& /* event */)>>> onSelectionAction;
     nitro::ReactProp<std::optional<std::function<void(const AudiobookPlaybackState& /* state */)>>> onAudiobookPlaybackStateChange;
     nitro::ReactProp<std::optional<std::function<void(const AudiobookBookmarkChangeEvent& /* event */)>>> onAudiobookBookmarkChange;
+    nitro::ReactProp<std::optional<std::function<void(const ComicLayoutEvent& /* event */)>>> onComicLayoutChange;
     nitro::ReactProp<std::optional<std::function<void(const ComicBoundaryChangeEvent& /* event */)>>> onComicBoundaryChange;
     nitro::ReactProp<std::optional<std::function<void(const ComicBoundaryActionEvent& /* event */)>>> onComicBoundaryAction;
     nitro::ReactProp<std::optional<std::function<void(const std::shared_ptr<HybridReadiumViewSpec>& /* ref */)>>> hybridRef;
@@ -100,6 +102,7 @@ namespace margelo::nitro::readium::views {
              onSelectionAction.hasSameValue(other.onSelectionAction) &&
              onAudiobookPlaybackStateChange.hasSameValue(other.onAudiobookPlaybackStateChange) &&
              onAudiobookBookmarkChange.hasSameValue(other.onAudiobookBookmarkChange) &&
+             onComicLayoutChange.hasSameValue(other.onComicLayoutChange) &&
              onComicBoundaryChange.hasSameValue(other.onComicBoundaryChange) &&
              onComicBoundaryAction.hasSameValue(other.onComicBoundaryAction) &&
              hybridRef.hasSameValue(other.hybridRef);
@@ -124,6 +127,7 @@ namespace margelo::nitro::readium::views {
              onSelectionAction.isProvided() ||
              onAudiobookPlaybackStateChange.isProvided() ||
              onAudiobookBookmarkChange.isProvided() ||
+             onComicLayoutChange.isProvided() ||
              onComicBoundaryChange.isProvided() ||
              onComicBoundaryAction.isProvided() ||
              hybridRef.isProvided();

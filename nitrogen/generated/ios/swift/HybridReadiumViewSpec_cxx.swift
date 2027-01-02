@@ -596,6 +596,38 @@ open class HybridReadiumViewSpec_cxx {
     }
   }
   
+  public final var onComicLayoutChange: bridge.std__optional_std__function_void_const_ComicLayoutEvent_____event______ {
+    @inline(__always)
+    get {
+      return { () -> bridge.std__optional_std__function_void_const_ComicLayoutEvent_____event______ in
+        if let __unwrappedValue = self.__implementation.onComicLayoutChange {
+          return bridge.create_std__optional_std__function_void_const_ComicLayoutEvent_____event______({ () -> bridge.Func_void_ComicLayoutEvent in
+            let __closureWrapper = Func_void_ComicLayoutEvent(__unwrappedValue)
+            return bridge.create_Func_void_ComicLayoutEvent(__closureWrapper.toUnsafe())
+          }())
+        } else {
+          return .init()
+        }
+      }()
+    }
+    @inline(__always)
+    set {
+      self.__implementation.onComicLayoutChange = { () -> ((_ event: ComicLayoutEvent) -> Void)? in
+        if bridge.has_value_std__optional_std__function_void_const_ComicLayoutEvent_____event______(newValue) {
+          let __unwrapped = bridge.get_std__optional_std__function_void_const_ComicLayoutEvent_____event______(newValue)
+          return { () -> (ComicLayoutEvent) -> Void in
+            let __wrappedFunction = bridge.wrap_Func_void_ComicLayoutEvent(__unwrapped)
+            return { (__event: ComicLayoutEvent) -> Void in
+              __wrappedFunction.call(__event)
+            }
+          }()
+        } else {
+          return nil
+        }
+      }()
+    }
+  }
+  
   public final var onComicBoundaryChange: bridge.std__optional_std__function_void_const_ComicBoundaryChangeEvent_____event______ {
     @inline(__always)
     get {
